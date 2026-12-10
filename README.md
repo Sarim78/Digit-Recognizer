@@ -22,6 +22,19 @@ The network reaches **97.60% accuracy** on the 10,000 MNIST test images, which i
 
 Training settings: learning rate 0.1, batch size 64, 10 epochs, weights started with He initialization.
 
+## Model size
+
+The network (784 → 128 → 64 → 10) has **109,386 trainable parameters** (weights and biases).
+
+| Layer | Weights | Biases | Total |
+|---|---|---|---|
+| Input to hidden 1 (784 to 128) | 100,352 | 128 | 100,480 |
+| Hidden 1 to hidden 2 (128 to 64) | 8,192 | 64 | 8,256 |
+| Hidden 2 to output (64 to 10) | 640 | 10 | 650 |
+| **Total** | **109,184** | **202** | **109,386** |
+
+The sizes 784 and 10 are set by the problem (28 by 28 pixels in, 10 digits out). The hidden sizes 128 and 64 are common starting choices and were not tuned.
+
 ## Experiments
 
 **1. Activation functions.** The same network was trained with ReLU, sigmoid, and tanh, and the test accuracy was compared over 10 epochs.
@@ -62,7 +75,7 @@ Weight decay helped only a little. The best value, 0.01, gained 0.36 points, whi
 
 ![Demo](results/Demo.png)
 
-The demo prepares your drawing the same way MNIST digits were prepared: it crops to the digit, scales the longest side to 20 pixels, and centers it in a 28 by 28 image. Without this step, my first version of the demo confidently misread clear drawings (a 0 as a 3 and a 7 as a 5) because the plain network is sensitive to the size and position of a digit.
+The demo prepares your drawing the same way MNIST digits were prepared: it crops to the digit, scales the longest side to 20 pixels, and centers it in a 28 by 28 image. Without this step, the first version of the demo confidently misread clear drawings (a 0 as a 3 and a 7 as a 5) because the plain network is sensitive to the size and position of a digit.
 
 ## Project structure
 
@@ -111,6 +124,7 @@ python demo.py
 - The network only knows MNIST-style digits, so messy handwriting can still fool it, and it can be confidently wrong. The percentages come from softmax and show how the network splits its belief, not how likely it is to be correct.
 - It is a plain fully connected network. A convolutional network would likely score higher because it handles the size and position of a digit better.
 - Each experiment was run once with one random starting point, so small differences (like the weight decay gain) may be noise.
+- The hidden layer sizes (128 and 64) were not tuned.
 
 ## License
 
