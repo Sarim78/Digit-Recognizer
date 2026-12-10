@@ -3,6 +3,7 @@
 ![Course](https://img.shields.io/badge/Course-CP310B%20Neural%20Networks-blue)
 ![University](https://img.shields.io/badge/Wilfrid%20Laurier%20University-purple)
 ![Built with](https://img.shields.io/badge/Built%20with-Python%20%2B%20NumPy-green)
+![Parameters](https://img.shields.io/badge/Parameters-109%2C386-orange)
 
 > **CP310B Neural Networks | Course Project**
 > Sarim Siddiqui | Presentation: December 10, 2026
